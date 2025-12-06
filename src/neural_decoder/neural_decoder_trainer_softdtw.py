@@ -122,6 +122,9 @@ def trainModel(args):
         )
         adjustedLens = ((X_len - model.kernelLen) / model.strideLen).to(torch.int32)
 
+        if args["timeMaskWidth"] > 0:
+            X = time_mask(X, X_len, args["timeMaskWidth"], args["timeMaskNum"])
+
         # Noise augmentation is faster on GPU
         if args["whiteNoiseSD"] > 0:
             X += torch.randn(X.shape, device=device) * args["whiteNoiseSD"]
