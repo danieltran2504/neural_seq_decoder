@@ -1,4 +1,5 @@
 import torch
+import torch.nn.functional as F
 
 def time_mask(X, X_lens, mask_width, num_masks):
     """
